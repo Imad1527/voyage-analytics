@@ -19,3 +19,4 @@ An end-to-end Travel Analytics and MLOps platform.
 - Jenkins
 - Apache Airflow
 - MLflow
+- Other Tools and Technologies

@@ -94,6 +94,40 @@ if page == "Dashboard":
                 value=f"{average_distance:,.2f}"
             )
 
+        # -----------------------------------
+        # FLIGHT PRICE DISTRIBUTION
+        # -----------------------------------
+
+        import plotly.express as px
+
+        st.divider()
+
+        st.subheader("Flight Price Distribution")
+
+        fig = px.histogram(
+            df,
+            x="price",
+            nbins=40,
+            title="Distribution of Flight Prices",
+            labels={
+                "price": "Flight Price",
+                "count": "Number of Flights"
+            },
+            color_discrete_sequence=["#2563EB"]
+        )
+
+        fig.update_layout(
+            xaxis_title="Flight Price",
+            yaxis_title="Number of Flights",
+            template="plotly_white",
+            bargap=0.08
+        )
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
+
     except FileNotFoundError as error:
         st.error(str(error))
 
